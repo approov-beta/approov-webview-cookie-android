@@ -6,7 +6,7 @@
       "actual": 200,
       "expected": 200,
       "tokenStatus": "ok",
-      "remaining": 17.084
+      "remaining": 17.152
     },
     {
       "name": "fetch_same_site_other_port_accepted",
@@ -75,9 +75,9 @@
       "body": {
         "ok": true,
         "tokenStatus": "ok",
-        "remaining": 15.738,
-        "age": 4.262,
-        "tokenHash": "2ada70580a70",
+        "remaining": 15.925,
+        "age": 4.075,
+        "tokenHash": "3f4c0d5a1b39",
         "tokenBytes": 211,
         "signatureChecked": true,
         "mock": true,
@@ -85,7 +85,7 @@
         "port": 18843,
         "host": "localhost:18843",
         "secFetchSite": "same-origin",
-        "case": "mx7rhd0j3dj8-frame-inner",
+        "case": "mx98mg213uks-frame-inner",
         "i": null,
         "clientSkew": null,
         "alg": "HS256",
@@ -278,19 +278,19 @@
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 5.19,
+      "minRemainingDeviceClock": 4.585,
       "expiredByServerClock": 0,
-      "clockSkew": 0.389
+      "clockSkew": 0.251
     },
     {
       "name": "autonomous_requests_never_expired_token",
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 5.168,
+      "minRemainingDeviceClock": 4.539,
       "expiredByServerClock": 0,
       "missingCookie": 0,
-      "total": 42
+      "total": 41
     },
     {
       "name": "token_rotation_observed",
@@ -304,34 +304,34 @@
       "passed": true,
       "actual": true,
       "expected": true,
-      "ok": 42
+      "ok": 41
     },
     {
       "name": "autonomous_requests_never_mismatch_the_session",
       "passed": true,
       "actual": true,
       "expected": true,
-      "ok": 42
+      "ok": 41
     },
     {
       "name": "page_requests_all_accepted_with_per_request_preparation",
       "passed": true,
       "actual": true,
       "expected": true,
-      "accepted": 42,
-      "total": 42
+      "accepted": 41,
+      "total": 41
     },
     {
       "name": "autonomous_requests_all_accepted_universal_preparation",
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "total": 42
+      "total": 41
     },
     {
       "name": "custom_jwt_fetches_bounded",
       "passed": true,
-      "actual": 8,
+      "actual": 7,
       "limit": 13
     }
   ],
@@ -348,16 +348,16 @@
       "sessionBinding": "1",
       "headerBinding": ""
     },
-    "run": "mx7rhd0j3dj8",
-    "serverTime": 1796314849.822068,
-    "clientSkewSeconds": 0.389,
+    "run": "mx98mg213uks",
+    "serverTime": 1796404106.786766,
+    "clientSkewSeconds": 0.251,
     "defaultRequestCredentials": "same-origin",
     "tokenInfo": {
       "ok": true,
       "tokenStatus": "ok",
-      "remaining": 17.084,
-      "age": 2.916,
-      "tokenHash": "2ada70580a70",
+      "remaining": 17.152,
+      "age": 2.848,
+      "tokenHash": "3f4c0d5a1b39",
       "tokenBytes": 211,
       "signatureChecked": true,
       "mock": true,
@@ -365,9 +365,9 @@
       "port": 18843,
       "host": "localhost:18843",
       "secFetchSite": "same-origin",
-      "case": "mx7rhd0j3dj8-fetch_same_host",
+      "case": "mx98mg213uks-fetch_same_host",
       "i": null,
-      "clientSkew": -0.302,
+      "clientSkew": -0.194,
       "alg": "HS256",
       "kid": null,
       "bindingStatus": "no_session",
@@ -376,23 +376,23 @@
       "reason": "accepted"
     },
     "loop": {
-      "iterations": 42,
-      "hookedAccepted": 42,
-      "hookedTotal": 42,
-      "autonomousAccepted": 42,
-      "autonomousTotal": 42,
+      "iterations": 41,
+      "hookedAccepted": 41,
+      "hookedTotal": 41,
+      "autonomousAccepted": 41,
+      "autonomousTotal": 41,
       "autonomousMissingCookie": 0,
       "autonomousExpired": 0,
       "hookedExpired": 0,
-      "clockSkewSeconds": 0.389,
+      "clockSkewSeconds": 0.251,
       "autonomousExpiredServerClock": 0,
       "hookedExpiredServerClock": 0,
-      "hookedMinRemaining": 5.19,
-      "autonomousMinRemaining": 5.168,
+      "hookedMinRemaining": 4.585,
+      "autonomousMinRemaining": 4.539,
       "distinctTokens": 3,
       "expectedRotations": 2,
-      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
-      "autonomousPattern": "oooooooooooooooooooooooooooooooooooooooooo"
+      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
+      "autonomousPattern": "ooooooooooooooooooooooooooooooooooooooooo"
     }
   },
   "platform": "Android",
@@ -400,12 +400,15 @@
   "mode": "mockBound",
   "webViewVersion": "150.0.7871.124",
   "publisherStats": {
-    "prepares": 150,
-    "providerCalls": 8,
-    "cookieWrites": 8,
-    "intercepts": 149
+    "prepares": 149,
+    "providerCalls": 7,
+    "cookieWrites": 7,
+    "intercepts": 148
   },
-  "mockTokensIssued": 8,
+  "mockTokensIssued": 7,
+  "statuses": [
+    "active"
+  ],
   "approovFetchStatuses": [],
   "publisherLog": [],
   "runner": {

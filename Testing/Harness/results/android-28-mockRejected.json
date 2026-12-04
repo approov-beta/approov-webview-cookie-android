@@ -1,0 +1,94 @@
+{
+  "results": [
+    {
+      "name": "request_while_rejected_has_no_token",
+      "passed": true,
+      "actual": "401:token_missing",
+      "expected": "401:token_missing"
+    },
+    {
+      "name": "page_learns_rejected",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "seen": [
+        "rejected"
+      ]
+    },
+    {
+      "name": "page_learns_active_when_attestation_passes",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "seen": [
+        "rejected",
+        "active"
+      ]
+    },
+    {
+      "name": "global_status_is_active",
+      "passed": true,
+      "actual": "active",
+      "expected": "active"
+    },
+    {
+      "name": "request_after_recovery_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "reason": "accepted"
+    },
+    {
+      "name": "status_reported_per_attestation",
+      "passed": true,
+      "actual": [
+        "rejected",
+        "rejected",
+        "active"
+      ],
+      "arc": "harness-arc"
+    }
+  ],
+  "observations": {
+    "href": "https://localhost:18843/page",
+    "userAgent": "Mozilla/5.0 (Linux; Android 9; Android SDK built for arm64 Build/PSR1.210301.009.B6; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36",
+    "config": {
+      "mode": "mockRejected",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "0",
+      "headerBinding": ""
+    },
+    "run": "mx98ou4b0fjv"
+  },
+  "platform": "Android",
+  "apiLevel": 28,
+  "mode": "mockRejected",
+  "webViewVersion": "66.0.3359.158",
+  "publisherStats": {
+    "prepares": 14,
+    "providerCalls": 3,
+    "cookieWrites": 2,
+    "intercepts": 13
+  },
+  "mockTokensIssued": 1,
+  "statuses": [
+    "rejected",
+    "rejected",
+    "active"
+  ],
+  "approovFetchStatuses": [],
+  "publisherLog": [
+    "  2.829 Warm-up failed: io.approov.webviewcookie.AttestationRejectedException: Approov attestation rejected, ARC harness-arc, reasons harness",
+    "  5.295 Preparation failed for localhost: io.approov.webviewcookie.AttestationRejectedException: Approov attestation rejected, ARC harness-arc, reasons harness"
+  ],
+  "runner": {
+    "avd": "Reba_API_28",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "66.0.3359.158"
+  }
+}

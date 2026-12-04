@@ -102,7 +102,7 @@
       "sessionBinding": "0",
       "headerBinding": "Authorization"
     },
-    "run": "mx7rimcud4am"
+    "run": "mx98o5ekvxfh"
   },
   "platform": "Android",
   "apiLevel": 36,
@@ -115,6 +115,9 @@
     "intercepts": 13
   },
   "mockTokensIssued": 5,
+  "statuses": [
+    "active"
+  ],
   "approovFetchStatuses": [],
   "publisherLog": [],
   "runner": {

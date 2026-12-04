@@ -768,4 +768,99 @@ public class ApproovCookiePublisherTest {
         assertTrue(store.cookies.isEmpty());
         assertEquals(3, calls[0]);
     }
+
+    // ----- status -----
+
+    @Test public void aRejectedDeviceGetsACallPerAttestationNotPerRequestThenActive() throws Exception {
+        FakeStore store = new FakeStore();
+        long[] now = {System.currentTimeMillis()};
+        Exception[] failure = {null};
+        int[] calls = {0};
+        java.util.List<ApproovCookieStatus> statuses = new java.util.ArrayList<>();
+        java.util.List<String> log = new java.util.ArrayList<>();
+        ApproovCookiePublisher.Config config = config(false);
+        config.statusListener = statuses::add;
+        config.logger = log::add;
+        ApproovCookiePublisher p = publisher(config, payload -> {
+            calls[0]++;
+            if (failure[0] != null) throw failure[0];
+            return jwt(now[0] / 1000 + 300, now[0] / 1000);
+        }, store, now);
+        p.statusExecutor = Runnable::run;
+        for (int round = 0; round < 3; round++) {          // each round waits out the retry delay: a new attestation
+            failure[0] = new AttestationRejectedException("ARC" + (round + 1), "root");   // a new ARC each time
+            for (int i = 0; i < 5; i++) assertNull(p.intercept(URL, "GET", null));
+            now[0] += 31_000;
+            assertEquals(round + 1, calls[0]);
+        }
+        assertEquals("one call per attestation, not per request", 3, statuses.size());
+        for (int i = 0; i < 3; i++) {
+            assertTrue(statuses.get(i).isRejected());
+            assertEquals("ARC" + (i + 1), statuses.get(i).getArc());
+            assertEquals("REJECTED", statuses.get(i).getSdkStatus());
+            assertEquals("root", statuses.get(i).getRejectionReasons());
+        }
+        assertEquals(3, log.stream().filter(line -> line.contains("attestation rejected")).count());
+        assertTrue(store.cookies.isEmpty());
+
+        failure[0] = null;
+        assertNull(p.intercept(URL, "GET", null));        // passes
+        assertNull(p.intercept(URL, "GET", null));
+        now[0] += 280_000;                                  // due for renewal
+        assertNull(p.intercept(URL, "GET", null));        // a renewal that passes is not reported
+        assertEquals(4, statuses.size());
+        assertEquals(ApproovCookieStatus.Kind.ACTIVE, statuses.get(3).getKind());
+        assertEquals(5, calls[0]);
+        assertTrue("the device that passes again gets the cookie", store.cookies.containsKey(URL));
+    }
+
+    @Test public void unavailableAndFailedAreReportedPerAttestationWithTheSdkStatus() throws Exception {
+        long[] now = {System.currentTimeMillis()};
+        Exception[] failure = {null};
+        int[] calls = {0};
+        java.util.List<ApproovCookieStatus> statuses = new java.util.ArrayList<>();
+        ApproovCookiePublisher.Config config = config(false);
+        config.statusListener = statuses::add;
+        ApproovCookiePublisher p = publisher(config, payload -> { calls[0]++; throw failure[0]; }, new FakeStore(), now);
+        p.statusExecutor = Runnable::run;
+        for (com.criticalblue.approovsdk.Approov.TokenFetchStatus status : new com.criticalblue.approovsdk.Approov.TokenFetchStatus[] {
+                com.criticalblue.approovsdk.Approov.TokenFetchStatus.NO_NETWORK, com.criticalblue.approovsdk.Approov.TokenFetchStatus.POOR_NETWORK}) {
+            failure[0] = ApproovWebViewCookie.customJwtFailure(status);
+            assertNull(p.intercept(URL, "GET", null));
+            assertNull(p.intercept(URL, "GET", null));    // in the wait: no attestation, no call
+            now[0] += 31_000;
+        }
+        failure[0] = ApproovWebViewCookie.customJwtFailure(com.criticalblue.approovsdk.Approov.TokenFetchStatus.DISABLED);
+        assertNull(p.intercept(URL, "GET", null));
+        assertEquals(statuses.toString(), 3, statuses.size());
+        assertEquals(ApproovCookieStatus.Kind.UNAVAILABLE, statuses.get(0).getKind());
+        assertEquals("NO_NETWORK", statuses.get(0).getSdkStatus());
+        assertEquals("POOR_NETWORK", statuses.get(1).getSdkStatus());
+        assertEquals(ApproovCookieStatus.Kind.FAILED, statuses.get(2).getKind());
+        assertEquals("DISABLED", statuses.get(2).getSdkStatus());
+        assertEquals(3, calls[0]);
+    }
+
+    @Test public void clearForgetsTheStatusSoTheNextRejectionIsReportedAgain() {
+        long[] now = {System.currentTimeMillis()};
+        java.util.List<ApproovCookieStatus> statuses = new java.util.ArrayList<>();
+        ApproovCookiePublisher.Config config = config(false);
+        config.statusListener = statuses::add;
+        ApproovCookiePublisher p = publisher(config, payload -> { throw new AttestationRejectedException("", ""); }, new FakeStore(), now);
+        p.statusExecutor = Runnable::run;
+        assertNull(p.intercept(URL, "GET", null));
+        p.clear();
+        now[0] += 31_000;
+        assertNull(p.intercept(URL, "GET", null));
+        assertEquals(2, statuses.size());
+        assertTrue(statuses.get(0).isRejected() && statuses.get(1).isRejected());
+    }
+
+    @Test public void aRejectedFetchCarriesTheSdksArcAndReasons() {
+        Exception failure = ApproovWebViewCookie.customJwtFailure(com.criticalblue.approovsdk.Approov.TokenFetchStatus.REJECTED, "ARC1", "root,debugger");
+        assertTrue(String.valueOf(failure), failure instanceof AttestationRejectedException);
+        assertEquals("ARC1", ((AttestationRejectedException) failure).getArc());
+        assertEquals("root,debugger", ((AttestationRejectedException) failure).getRejectionReasons());
+        assertEquals(ApproovCookieStatus.Kind.REJECTED, ApproovCookiePublisher.status(failure).getKind());
+    }
 }

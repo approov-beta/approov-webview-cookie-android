@@ -56,6 +56,9 @@ public final class ApproovCookiePublisher {
 
     public interface Logger { void log(String line); }
 
+    /** Receives the {@link ApproovCookieStatus} after each failed attestation, and ACTIVE again, on the main thread. */
+    public interface StatusListener { void onStatus(ApproovCookieStatus status); }
+
     /** Returns a Custom JWT for a JSON payload. Every call is an attestation: the SDK does not cache Custom JWTs. */
     interface JwtProvider { String fetch(String payloadJson) throws Exception; }
 
@@ -82,7 +85,19 @@ public final class ApproovCookiePublisher {
         public int bindingSuffixLength = 20;
         /** Extra claims for the JWT payload, for example an audience. The publisher owns the bind claim. */
         public Map<String, String> claims = new LinkedHashMap<>();
+        /**
+         * Receives a line for each failed attestation, for each renewal that failed while the current JWT was kept, and
+         * once if the store hides HttpOnly cookies from a cookie-bound publisher. Requests in the wait after a failure
+         * attest nothing and log nothing.
+         */
         public Logger logger;
+        /**
+         * Called on the main thread after each attestation that leaves no valid JWT (with that attestation's SDK status,
+         * ARC and rejection reasons), and with ACTIVE when a JWT is in the cookie again. Not called for requests in the
+         * wait after a failure (2 s to 30 s): they attest nothing. A device that keeps failing gets a call per
+         * attestation, so make what you do with REJECTED safe to repeat.
+         */
+        public StatusListener statusListener;
         /** Optional. Below API 26 the WebView version is read from its User-Agent, which needs a Context. */
         public Context context;
 
@@ -105,6 +120,7 @@ public final class ApproovCookiePublisher {
     private final int bindingSuffixLength;
     private final Map<String, String> claims;
     private final Logger logger;
+    private final StatusListener statusListener;
     private final JwtProvider provider;
     private final CookieStore jar;
     private final Clock clock;
@@ -116,6 +132,9 @@ public final class ApproovCookiePublisher {
     private Jwt current;                               // the JWT in the cookies, or the failed fetch for a binding
     private int generation;                            // bumped by clear(): an older preparation must not publish
     private boolean hiddenSessionLogged;
+    private String reportedStatus;                     // the key of the last status reported, see report()
+    /** Runs the status listener: the main thread in apps (null), at once in unit tests. */
+    java.util.concurrent.Executor statusExecutor;
 
     /** Counters for the unit tests and the harness (through HarnessPublishers). */
     final AtomicInteger prepares = new AtomicInteger(), providerCalls = new AtomicInteger(),
@@ -151,6 +170,7 @@ public final class ApproovCookiePublisher {
         }
         claims = Collections.unmodifiableMap(copy);
         logger = config.logger;
+        statusListener = config.statusListener;
         this.provider = provider;
         this.jar = jar;
         this.clock = clock;
@@ -191,7 +211,7 @@ public final class ApproovCookiePublisher {
         if (!isProtected(url) || isPreflight(method, headers)) return null;
         intercepts.incrementAndGet();
         try { prepare(url, headers); }
-        catch (Exception error) { log("Preparation failed for " + originOf(url).getHost() + ": " + error); }
+        catch (Exception logged) {}       // report() logs it once
         return null;
     }
 
@@ -200,7 +220,7 @@ public final class ApproovCookiePublisher {
         int gen = generation();
         new Thread(() -> {
             try { prepare(null, null, gen); }
-            catch (Exception error) { log("Warm-up failed: " + error); }
+            catch (Exception logged) {}   // report() logs it once
         }, "approov-cookie-warm-up").start();
     }
 
@@ -212,6 +232,7 @@ public final class ApproovCookiePublisher {
         synchronized (lock) {
             generation++;
             current = null;
+            reportedStatus = null;
             deleteCookies();
         }
     }
@@ -225,9 +246,19 @@ public final class ApproovCookiePublisher {
     private int generation() { synchronized (lock) { return generation; } }
 
     private void prepare(String url, Map<String, String> headers, int gen) throws Exception {
+        String context = url == null ? "Warm-up failed" : "Preparation failed for " + originOf(url).getHost();
+        prepares.incrementAndGet();
+        synchronized (prepareLock) {   // one preparation at a time, so the provider calls counted are this one's
+            int calls = providerCalls.get();
+            try { prepareOnce(url, headers, gen); }
+            catch (Exception error) { report(error, context, providerCalls.get() != calls); throw error; }
+            report(null, context, providerCalls.get() != calls);
+        }
+    }
+
+    private void prepareOnce(String url, Map<String, String> headers, int gen) throws Exception {
         String target = url != null ? url : "https://" + protectedHosts.get(0) + "/";
         boolean headerBinding = binding != null && binding.header;
-        prepares.incrementAndGet();
         synchronized (prepareLock) {
             // Cookie binding: the session cookie can change while the attestation runs, for example when a login
             // response arrives. A JWT bound to the old session would then be rejected, so fetch again for the new one.
@@ -257,7 +288,7 @@ public final class ApproovCookiePublisher {
                 }
             }
             synchronized (lock) { checkGeneration(gen); deleteCookies(); }
-            throw new IllegalStateException("Session changed during preparation");
+            throw new NoStatusChange("Session changed during preparation");
         }
     }
 
@@ -318,11 +349,64 @@ public final class ApproovCookiePublisher {
         return started + fallbackLifetimeMs;
     }
 
+    /** A failed preparation that does not change the status: discarded by clear(), or the session kept changing. */
+    private static final class NoStatusChange extends IllegalStateException {
+        NoStatusChange(String message) { super(message); }
+    }
+
+    /** A network failure the SDK reported, with its status name (NO_NETWORK, ...). The publisher keeps a valid JWT. */
+    static final class SdkNetworkFailure extends IOException {
+        final String sdkStatus;
+        SdkNetworkFailure(String sdkStatus) { super("Approov network failure: " + sdkStatus); this.sdkStatus = sdkStatus; }
+    }
+
+    /** Any other failure the SDK reported, with its status name (DISABLED, BAD_PAYLOAD, ...). */
+    static final class SdkFetchFailure extends IllegalStateException {
+        final String sdkStatus;
+        SdkFetchFailure(String sdkStatus) { super("Approov Custom JWT fetch failed: " + sdkStatus); this.sdkStatus = sdkStatus; }
+    }
+
+    /**
+     * Logs a failed attestation and calls the status listener with its result. A preparation that attested nothing (a
+     * request in the wait after a failure) reports only a status that is new, so a device that fails attestation gets
+     * one call and one log line per attestation, not per request. ACTIVE is reported when the last status was another.
+     */
+    private void report(Exception error, String context, boolean attested) {
+        if (error instanceof NoStatusChange) { log(context + ": " + error); return; }
+        ApproovCookieStatus status = status(error);
+        String key = status.key();
+        synchronized (lock) {
+            boolean report = !key.equals(reportedStatus) || (attested && error != null);
+            reportedStatus = key;
+            if (!report) return;
+        }
+        if (error != null) log(context + ": " + error);
+        if (statusListener == null) return;
+        java.util.concurrent.Executor executor = statusExecutor != null ? statusExecutor
+                : new android.os.Handler(android.os.Looper.getMainLooper())::post;
+        executor.execute(() -> statusListener.onStatus(status));
+    }
+
+    /** The status after a preparation that succeeded (null) or failed. */
+    static ApproovCookieStatus status(Exception error) {
+        if (error == null) return new ApproovCookieStatus(ApproovCookieStatus.Kind.ACTIVE, "", "", "", "");
+        if (error instanceof AttestationRejectedException) {
+            AttestationRejectedException rejected = (AttestationRejectedException) error;
+            return new ApproovCookieStatus(ApproovCookieStatus.Kind.REJECTED, "REJECTED", String.valueOf(error), rejected.getArc(), rejected.getRejectionReasons());
+        }
+        if (error instanceof SdkNetworkFailure)
+            return new ApproovCookieStatus(ApproovCookieStatus.Kind.UNAVAILABLE, ((SdkNetworkFailure) error).sdkStatus, String.valueOf(error), "", "");
+        if (error instanceof IOException) return new ApproovCookieStatus(ApproovCookieStatus.Kind.UNAVAILABLE, "", String.valueOf(error), "", "");
+        if (error instanceof SdkFetchFailure)
+            return new ApproovCookieStatus(ApproovCookieStatus.Kind.FAILED, ((SdkFetchFailure) error).sdkStatus, String.valueOf(error), "", "");
+        return new ApproovCookieStatus(ApproovCookieStatus.Kind.FAILED, "", String.valueOf(error), "", "");
+    }
+
     /** The wait after a failed fetch: 2 s, then doubling up to 30 s. */
     static long retryDelay(long previous) { return Math.min(30_000, Math.max(2000, previous * 2)); }
 
     private void checkGeneration(int gen) {
-        if (generation != gen) throw new IllegalStateException("Publisher cleared");
+        if (generation != gen) throw new NoStatusChange("Publisher cleared");
     }
 
     /** Cookie binding: the bind claim for a request to {@code target}, a suffix of the session cookie, or null. */

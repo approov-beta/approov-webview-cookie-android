@@ -6,7 +6,7 @@
       "actual": 200,
       "expected": 200,
       "tokenStatus": "ok",
-      "remaining": 17.776
+      "remaining": 18.115
     },
     {
       "name": "fetch_same_site_other_port_accepted",
@@ -75,9 +75,9 @@
       "body": {
         "ok": true,
         "tokenStatus": "ok",
-        "remaining": 17.215,
-        "age": 2.785,
-        "tokenHash": "32ce83a7c3db",
+        "remaining": 17.517,
+        "age": 2.483,
+        "tokenHash": "ec8ffaa4846f",
         "tokenBytes": 211,
         "signatureChecked": true,
         "mock": true,
@@ -85,7 +85,7 @@
         "port": 18843,
         "host": "localhost:18843",
         "secFetchSite": "same-origin",
-        "case": "mx7rg5vx7dej-frame-inner",
+        "case": "mx98l1vbdqzu-frame-inner",
         "i": null,
         "clientSkew": null,
         "alg": "HS256",
@@ -187,19 +187,19 @@
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 5.193,
+      "minRemainingDeviceClock": 4.626,
       "expiredByServerClock": 0,
-      "clockSkew": 0.67
+      "clockSkew": 0.239
     },
     {
       "name": "autonomous_requests_never_expired_token",
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 5.178,
+      "minRemainingDeviceClock": 4.607,
       "expiredByServerClock": 0,
       "missingCookie": 0,
-      "total": 42
+      "total": 43
     },
     {
       "name": "token_rotation_observed",
@@ -213,15 +213,15 @@
       "passed": true,
       "actual": true,
       "expected": true,
-      "accepted": 42,
-      "total": 42
+      "accepted": 43,
+      "total": 43
     },
     {
       "name": "autonomous_requests_all_accepted_universal_preparation",
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "total": 42
+      "total": 43
     }
   ],
   "observations": {
@@ -237,16 +237,16 @@
       "sessionBinding": "0",
       "headerBinding": ""
     },
-    "run": "mx7rg5vx7dej",
-    "serverTime": 1796314793.8680298,
-    "clientSkewSeconds": 0.67,
+    "run": "mx98l1vbdqzu",
+    "serverTime": 1796404041.82599,
+    "clientSkewSeconds": 0.239,
     "defaultRequestCredentials": "same-origin",
     "tokenInfo": {
       "ok": true,
       "tokenStatus": "ok",
-      "remaining": 17.776,
-      "age": 2.224,
-      "tokenHash": "32ce83a7c3db",
+      "remaining": 18.115,
+      "age": 1.885,
+      "tokenHash": "ec8ffaa4846f",
       "tokenBytes": 211,
       "signatureChecked": true,
       "mock": true,
@@ -254,9 +254,9 @@
       "port": 18843,
       "host": "localhost:18843",
       "secFetchSite": "same-origin",
-      "case": "mx7rg5vx7dej-fetch_same_host",
+      "case": "mx98l1vbdqzu-fetch_same_host",
       "i": null,
-      "clientSkew": -0.319,
+      "clientSkew": -0.181,
       "alg": "HS256",
       "kid": null,
       "bindingStatus": "no_session",
@@ -265,23 +265,23 @@
       "reason": "accepted"
     },
     "loop": {
-      "iterations": 42,
-      "hookedAccepted": 42,
-      "hookedTotal": 42,
-      "autonomousAccepted": 42,
-      "autonomousTotal": 42,
+      "iterations": 43,
+      "hookedAccepted": 43,
+      "hookedTotal": 43,
+      "autonomousAccepted": 43,
+      "autonomousTotal": 43,
       "autonomousMissingCookie": 0,
       "autonomousExpired": 0,
       "hookedExpired": 0,
-      "clockSkewSeconds": 0.67,
+      "clockSkewSeconds": 0.239,
       "autonomousExpiredServerClock": 0,
       "hookedExpiredServerClock": 0,
-      "hookedMinRemaining": 5.193,
-      "autonomousMinRemaining": 5.178,
+      "hookedMinRemaining": 4.626,
+      "autonomousMinRemaining": 4.607,
       "distinctTokens": 4,
       "expectedRotations": 2,
-      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
-      "autonomousPattern": "oooooooooooooooooooooooooooooooooooooooooo"
+      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
+      "autonomousPattern": "ooooooooooooooooooooooooooooooooooooooooooo"
     }
   },
   "platform": "Android",
@@ -289,12 +289,15 @@
   "mode": "mock",
   "webViewVersion": "150.0.7871.124",
   "publisherStats": {
-    "prepares": 125,
+    "prepares": 128,
     "providerCalls": 4,
     "cookieWrites": 4,
-    "intercepts": 124
+    "intercepts": 127
   },
   "mockTokensIssued": 4,
+  "statuses": [
+    "active"
+  ],
   "approovFetchStatuses": [],
   "publisherLog": [],
   "runner": {

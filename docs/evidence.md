@@ -8,11 +8,12 @@ What has been verified with the 1.0 code: emulator runs against a local HTTPS AP
 
 | Area | Result |
 | --- | --- |
-| Unit tests | 40 of 40 |
+| Unit tests | 44 of 44 |
 | Test backend rules (cookie and header binding) | 28 of 28 |
 | Test backend ES256 verification | 9 of 9 |
 | WebView harness, mock provider | Every mode passed on all six WebViews, 44 to 150 (table below) |
 | WebView harness, real Approov SDK | 4 modes passed on API 36 / WebView 150, 102 checks |
+| Attestation rejected | `mockRejected` 6 of 6 on API 36 and API 28. Real SDK without a development key: one `statusListener` call per attestation, none per request (below) |
 | `getRequestHeaders()` shows page-set headers | 20 of 20 checks on each of the six WebViews |
 | Cookie-binding WAF rule on a live Cloudflare zone | 30 of 30 cases |
 | Header-binding WAF rule on a live Cloudflare zone | 19 of 19 cases |
@@ -63,6 +64,19 @@ In `realLong` the publisher renewed the JWT about every 34 s. The least lifetime
 | 20 requests alternating two values | 0 failed, 13 | 0 failed, 15 |
 | Rotation across origins, every request preflighted | 0 failed, 5 | 0 failed, 3 |
 | 10 requests alternating, one at a time | 0 failed, 9 | 0 failed, 9 |
+
+## Attestation rejected (4 December 2026)
+
+The harness mode `mockRejected` rejects the first two Custom JWT fetches and passes the third. The page keeps calling its API meanwhile. The harness app runs `status.pageScript()` from `statusListener` and in `onPageFinished`, as [How it works](how-it-works.md#when-attestation-fails) shows.
+
+| WebView | Checks | `statusListener` calls |
+| --- | --- | --- |
+| API 36 / WebView 150 | ✅ 6 of 6 | `rejected`, `rejected`, `active` |
+| API 28 / WebView 66 | ✅ 6 of 6 | `rejected`, `rejected`, `active` |
+
+The page got `401 token_missing` while rejected, learned `rejected` and then `active` through the `approov:status` event, and its next request was accepted.
+
+With the real SDK and no development key, the emulator fails attestation. In one `real` run on API 36 the page made 118 requests and the publisher attested 5 times, 2 s to 30 s apart. `statusListener` got 5 `REJECTED` calls, each with its own ARC, and the log got 5 lines, one per attestation (118 before this change). With the development key, `real` passed 26 of 26 on the same build, and `mock`, `mockBound` and `mockHeader` passed again on API 36 (26, 41 and 10 checks).
 
 ## Cloudflare
 

@@ -18,6 +18,8 @@ First release. Keeps an Approov Custom JWT in the Android WebView cookie store, 
 - The JWT's lifetime is `exp - iat` from the start of the fetch, so a wrong device clock does not change it.
 - After a failed fetch, the provider is not asked again for the same binding for 2 s, doubling up to 30 s. Network failures and `MITM_DETECTED` keep a JWT that is still valid.
 - Fallbacks for WebViews before Chromium 80: `SameSite=None` is left out, and where the store hides `HttpOnly` cookies the cookie is written for every request.
+- `Config.statusListener`, `ApproovCookieStatus` (`ACTIVE`, `UNAVAILABLE`, `REJECTED`, `FAILED`, with the SDK status, the ARC and the rejection reasons) and `AttestationRejectedException`: a call on the main thread after each attestation that leaves no valid JWT, and with `ACTIVE` when a JWT is in the cookie again, so an app can show its own page on a device that fails attestation. `pageScript()` tells a page the status through `window.approovStatus` and an `approov:status` event. The publisher never runs it.
+- A failed attestation is logged once. Requests in the wait after it attest nothing and log nothing.
 - `ApproovWebViewCookie.publisher(context, hosts, binding)` and `publisher(config)` create publishers backed by the Approov SDK.
 - `cloudflare/waf-binding-rule.txt` and `cloudflare/waf-binding-rule-header.txt`: Cloudflare WAF rules for cookie and header binding. On a live zone the cookie rule passed 30 of 30 cases and the header rule 19 of 19.
 - `Testing/`: a WebView test harness (app, enforcing backend, runner), the live WAF check and recorded results for WebView 44 to 150.

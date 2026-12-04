@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private ApproovCookiePublisher publisher;
     private String mode; private long lifetime; private long loop;
     private boolean finished;
+    private final java.util.List<io.approov.webviewcookie.ApproovCookieStatus> statuses = new java.util.ArrayList<>();
     private boolean bound;      // Custom JWT bound to the session cookie "sess"
     private boolean header;     // Custom JWT bound to the Authorization header
     /** The device ID in mock tokens, in Approov's format (base64 of 16 bytes). */
@@ -106,6 +107,16 @@ public class MainActivity extends Activity {
         if (!real) provider = new MockJwtProvider();
         else if (approovConfig == null) provider = payload -> { throw new IllegalStateException("real mode needs the approovConfig extra"); };
         else provider = new RealJwtProvider(approovConfig, getIntent().getStringExtra("approovDevKey"));
+        if (mode.equals("mockRejected")) {
+            // A device whose first two attestations fail and the third passes (after retry waits of 2 s and 4 s). Counting
+            // fetches, not time, keeps the page's first request inside the rejection however long the page takes to load.
+            final HarnessPublishers.Provider passing = provider;
+            final java.util.concurrent.atomic.AtomicInteger fetches = new java.util.concurrent.atomic.AtomicInteger();
+            provider = payload -> {
+                if (fetches.incrementAndGet() <= 2) throw new io.approov.webviewcookie.AttestationRejectedException("harness-arc", "harness");
+                return passing.fetch(payload);
+            };
+        }
         ApproovCookiePublisher.Config config = new ApproovCookiePublisher.Config(Arrays.asList("localhost"));
         if (bound) config.binding = SessionBinding.cookie("sess");
         if (header) config.binding = SessionBinding.header("Authorization");
@@ -115,6 +126,11 @@ public class MainActivity extends Activity {
             String stamped = String.format(java.util.Locale.ROOT, "%7.3f ", (android.os.SystemClock.elapsedRealtime() - started) / 1000.0) + line;
             synchronized (log) { log.add(stamped); }
             Log.i("CookieHarness", stamped);
+        };
+        // As docs/how-it-works.md shows: tell the page each status, and each page that finishes loading the last one.
+        config.statusListener = status -> {
+            synchronized (statuses) { statuses.add(status); }
+            if (view != null) view.evaluateJavascript(status.pageScript(), null);
         };
         publisher = HarnessPublishers.create(config, provider);
 
@@ -192,6 +208,11 @@ public class MainActivity extends Activity {
                 } catch (Exception e) { return new WebResourceResponse("text/plain", "utf-8", 404, "not found", null, null); }
             }
             return publisher.shouldInterceptRequest(request);
+        }
+        @Override public void onPageFinished(WebView v, String url) {
+            io.approov.webviewcookie.ApproovCookieStatus last;
+            synchronized (statuses) { last = statuses.isEmpty() ? null : statuses.get(statuses.size() - 1); }
+            if (primary && last != null) v.evaluateJavascript(last.pageScript(), null);
         }
         @Override public void onReceivedSslError(WebView v, SslErrorHandler handler, SslError error) {
             handler.cancel();
@@ -275,6 +296,17 @@ public class MainActivity extends Activity {
                 // Every Custom JWT fetch is an attestation: one per session change (the suite makes 5) and one per expiry.
                 long limit = 8 + (loop + 60) / lifetime;
                 result.getJSONArray("results").put(object("name", "custom_jwt_fetches_bounded", "passed", mockIssued <= limit, "actual", mockIssued, "limit", limit));
+            }
+            synchronized (statuses) {
+                JSONArray names = new JSONArray();
+                for (io.approov.webviewcookie.ApproovCookieStatus status : statuses) names.put(status.getName());
+                result.put("statuses", names);
+                if (mode.equals("mockRejected") && result.optJSONArray("results") != null) {
+                    String arc = statuses.isEmpty() ? "" : statuses.get(0).getArc();
+                    // Two rejected attestations, each reported once whatever the number of requests, then active once.
+                    boolean passed = names.toString().equals("[\"rejected\",\"rejected\",\"active\"]") && arc.equals("harness-arc");
+                    result.getJSONArray("results").put(object("name", "status_reported_per_attestation", "passed", passed, "actual", names, "arc", arc));
+                }
             }
             synchronized (approovStatuses) { result.put("approovFetchStatuses", new JSONArray(approovStatuses.subList(Math.max(0, approovStatuses.size() - 12), approovStatuses.size()))); }
             synchronized (log) { result.put("publisherLog", new JSONArray(log.subList(Math.max(0, log.size() - 40), log.size()))); }

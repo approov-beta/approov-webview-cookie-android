@@ -21,6 +21,7 @@
 - **`HttpOnly` stops page script from reading the JWT, not from using it.** XSS on a trusted page can still issue requests. Keep normal web security and authorization.
 - **The JWT is signed with its own key set**, so a JWT taken from the WebView is rejected by the native API. This needs the `approov keyset` steps in [Backend setup](backend-setup.md#1-approov-account).
 - **Binding narrows reuse** of a copied JWT to the session it was issued for. It does not stop someone who can read the connection and so holds the session too, and it does not cover requests made before a session exists, such as the login request itself.
+- **A rejected device knows it was rejected.** A Custom JWT fetch tells the device that attestation failed. An Approov token fetch does not. Show a generic message. The page script from the status carries only the status name: keep the ARC and rejection reasons in your support logs.
 - **No TLS pinning, no secret insertion, no request signing.** Use Network Security Configuration if you need pinning, and keep secrets on native transports.
 - **`SameSite=Strict` by default.** The cookie is never sent from cross-site contexts.
 

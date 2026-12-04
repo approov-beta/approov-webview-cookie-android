@@ -29,7 +29,8 @@ The publisher copies and checks the configuration when it is created. Changing t
 | `bindingSuffixLength` | 20 | Characters of the session value in the `bind` claim. Never more than half the value, never fewer than 8. |
 | `claims` | empty | Extra Custom JWT claims, for example an audience. `bind` is the publisher's. |
 | `fallbackTokenLifetimeSeconds` | 300 | Used only when the JWT's `exp` cannot be read (an encrypted JWT). Must be positive and must not exceed the account's token lifetime. |
-| `logger` | `null` | Receives a line for each failed preparation, for each renewal that failed while the current JWT was kept, and once if the store hides `HttpOnly` cookies from a cookie-bound publisher. |
+| `logger` | `null` | Receives a line for each failed attestation, for each renewal that failed while the current JWT was kept, and once if the store hides `HttpOnly` cookies from a cookie-bound publisher. |
+| `statusListener` | `null` | Called on the main thread after each attestation that leaves no valid JWT, and with `ACTIVE` when one is in the cookie again. See [When attestation fails](how-it-works.md#when-attestation-fails). |
 | `context` | `null` | Optional. Below API 26 the WebView version can only be read from its default User-Agent, which needs a Context. Without one, the WebView is assumed modern, and `sameSite = "None"` on a WebView between Chromium 51 and 79 is then rejected by it. |
 
 ## Calls

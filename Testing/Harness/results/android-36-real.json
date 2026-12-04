@@ -6,7 +6,7 @@
       "actual": 200,
       "expected": 200,
       "tokenStatus": "ok",
-      "remaining": 43.113
+      "remaining": 42.496
     },
     {
       "name": "fetch_same_site_other_port_accepted",
@@ -75,9 +75,9 @@
       "body": {
         "ok": true,
         "tokenStatus": "ok",
-        "remaining": 42.475,
-        "age": 2.525,
-        "tokenHash": "3329ba0c8714",
+        "remaining": 41.908,
+        "age": 3.092,
+        "tokenHash": "7036bd9a4548",
         "tokenBytes": 242,
         "signatureChecked": true,
         "mock": null,
@@ -85,7 +85,7 @@
         "port": 18843,
         "host": "localhost:18843",
         "secFetchSite": "same-origin",
-        "case": "mx7num51pozc-frame-inner",
+        "case": "mx9901e3uu75-frame-inner",
         "i": null,
         "clientSkew": null,
         "alg": "ES256",
@@ -187,16 +187,16 @@
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 11.735,
+      "minRemainingDeviceClock": 12.217,
       "expiredByServerClock": 0,
-      "clockSkew": 0.588
+      "clockSkew": -0.264
     },
     {
       "name": "autonomous_requests_never_expired_token",
       "passed": true,
       "actual": 0,
       "expected": 0,
-      "minRemainingDeviceClock": 11.718,
+      "minRemainingDeviceClock": 12.209,
       "expiredByServerClock": 0,
       "missingCookie": 0,
       "total": 41
@@ -237,16 +237,16 @@
       "sessionBinding": "0",
       "headerBinding": ""
     },
-    "run": "mx7num51pozc",
-    "serverTime": 1796308749.647663,
-    "clientSkewSeconds": 0.588,
+    "run": "mx9901e3uu75",
+    "serverTime": 1796404741.468833,
+    "clientSkewSeconds": -0.264,
     "defaultRequestCredentials": "same-origin",
     "tokenInfo": {
       "ok": true,
       "tokenStatus": "ok",
-      "remaining": 43.113,
-      "age": 1.887,
-      "tokenHash": "3329ba0c8714",
+      "remaining": 42.496,
+      "age": 2.504,
+      "tokenHash": "7036bd9a4548",
       "tokenBytes": 242,
       "signatureChecked": true,
       "mock": null,
@@ -254,9 +254,9 @@
       "port": 18843,
       "host": "localhost:18843",
       "secFetchSite": "same-origin",
-      "case": "mx7num51pozc-fetch_same_host",
+      "case": "mx9901e3uu75-fetch_same_host",
       "i": null,
-      "clientSkew": -0.349,
+      "clientSkew": 0.299,
       "alg": "ES256",
       "kid": "exair-es256",
       "bindingStatus": "no_session",
@@ -273,11 +273,11 @@
       "autonomousMissingCookie": 0,
       "autonomousExpired": 0,
       "hookedExpired": 0,
-      "clockSkewSeconds": 0.588,
+      "clockSkewSeconds": -0.264,
       "autonomousExpiredServerClock": 0,
       "hookedExpiredServerClock": 0,
-      "hookedMinRemaining": 11.735,
-      "autonomousMinRemaining": 11.718,
+      "hookedMinRemaining": 12.217,
+      "autonomousMinRemaining": 12.209,
       "distinctTokens": 2,
       "expectedRotations": 1,
       "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
@@ -289,12 +289,15 @@
   "mode": "real",
   "webViewVersion": "150.0.7871.124",
   "publisherStats": {
-    "prepares": 124,
+    "prepares": 123,
     "providerCalls": 2,
     "cookieWrites": 2,
-    "intercepts": 123
+    "intercepts": 122
   },
   "mockTokensIssued": 0,
+  "statuses": [
+    "active"
+  ],
   "approovFetchStatuses": [
     "custom-jwt success",
     "custom-jwt success"

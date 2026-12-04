@@ -83,7 +83,7 @@ python3 Testing/Harness/runner/run_android.py Medium_Phone_API_36.0 5590 mockBou
 python3 Testing/Harness/runner/summarize.py
 ```
 
-The runner records the Android API and WebView version and exits with an error for a missing or failed check.
+Set `HARNESS_RESULTS_DIR` to save a run outside the recorded results. The runner records the Android API and WebView version and exits with an error for a missing or failed check.
 
 <details>
 <summary>Running with the real Approov SDK</summary>
@@ -119,15 +119,18 @@ For Custom JWTs, start `server.py` with the WebView key through `APPROOV_JWKS` (
 | `mockBound` | Custom JWT bound to the session cookie `sess` |
 | `mockHeader` | Custom JWT bound to the `Authorization` header the page sends |
 | `mockProbe` | Records which request headers `shouldInterceptRequest` sees for page fetch and XHR |
+| `mockRejected` | The first two attestations rejected, the third passing: the status calls, what the page is told, and the recovery |
 | `real` / `realBound` / `realLong` | Custom JWTs from the Approov SDK; `realLong` runs 330 s and crosses a real expiry |
 
-The default run has the four transport modes on every WebView, adds `mockHeader` from Chromium 55 and `mockBound` from Chromium 80.
+The default run has the four transport modes on every WebView, adds `mockHeader` and `mockRejected` from Chromium 55 and `mockBound` from Chromium 80.
 
 ### What the checks cover
 
 | Suite | Checks |
 | --- | --- |
 | **Base** | 26 checks: fetch, XHR (async and sync), preflighted POST, images, scripts, iframes, forms, beacons, WebSocket handshakes, cross-site exclusion, HttpOnly, overwrite protection, a concurrent burst, and a freshness loop across token rotations that proves no request ever carries an expired token. In interception modes the loop also proves that a cookie written inside `shouldInterceptRequest` is carried by that same request. |
+
+| **Rejected** | 6: a request without the cookie gets `401 token_missing`, the page learns `rejected` and then `active` through `pageScript`, `window.approovStatus` ends `active`, a request after the recovery is accepted, and the app got one call per attestation: rejected, rejected, active. |
 
 A refused request names the reason in its 401 body and in its record (`token_*` or `binding_*`).
 

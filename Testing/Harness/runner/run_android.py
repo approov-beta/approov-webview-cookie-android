@@ -32,7 +32,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]          # <repo>/Testing/Harness
 testing = root.parent                                 # <repo>/Testing
-results = Path(os.environ.get('HARNESS_RESULTS', root / 'results'))
+results = Path(os.environ.get('HARNESS_RESULTS_DIR') or os.environ.get('HARNESS_RESULTS') or root / 'results')
 results.mkdir(parents=True, exist_ok=True)
 sdk = Path(os.environ.get('ANDROID_HOME', str(Path.home() / 'Library/Android/sdk')))
 adb = str(sdk / 'platform-tools/adb')
@@ -148,7 +148,7 @@ try:
     if not modes:
         modes = ['mock', 'mockFile', 'mockAsset', 'mockMulti']
         if major >= 55:
-            modes.append('mockHeader')
+            modes += ['mockHeader', 'mockRejected']
         if major >= 80:
             modes.append('mockBound')
     if 0 < major < 55 and any(part in mode for mode in modes for part in ('Bound', 'Header')):

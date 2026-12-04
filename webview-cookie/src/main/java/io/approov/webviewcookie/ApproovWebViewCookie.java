@@ -71,16 +71,20 @@ public final class ApproovWebViewCookie {
     static ApproovCookiePublisher.JwtProvider sdkJwtProvider() {
         return payload -> {
             Approov.TokenFetchResult result = Approov.fetchCustomJWTAndWait(payload);
-            if (result.getStatus() != Approov.TokenFetchStatus.SUCCESS || result.getToken().isEmpty()) throw customJwtFailure(result.getStatus());
+            if (result.getStatus() != Approov.TokenFetchStatus.SUCCESS || result.getToken().isEmpty())
+                throw customJwtFailure(result.getStatus(), result.getARC(), result.getRejectionReasons());
             return result.getToken();
         };
     }
 
     /**
      * How a failed fetch is reported. The publisher keeps a JWT that is still valid through an IOException (a
-     * temporary failure) and deletes it for anything else.
+     * temporary failure) and deletes it for anything else. REJECTED is an {@link AttestationRejectedException}.
      */
-    static Exception customJwtFailure(Approov.TokenFetchStatus status) {
+    static Exception customJwtFailure(Approov.TokenFetchStatus status) { return customJwtFailure(status, "", ""); }
+
+    /** As {@link #customJwtFailure(Approov.TokenFetchStatus)}, with the SDK's ARC and rejection reasons for REJECTED. */
+    static Exception customJwtFailure(Approov.TokenFetchStatus status, String arc, String rejectionReasons) {
         switch (status) {
             // MITM_DETECTED: an untrusted network or a captive portal is in the way of the Approov servers. The SDK
             // treats it as temporary too.
@@ -88,9 +92,12 @@ public final class ApproovWebViewCookie {
             case POOR_NETWORK:
             case NO_APPROOV_SERVICE:
             case MITM_DETECTED:
-                return new java.io.IOException("Approov network failure: " + status);
+                return new ApproovCookiePublisher.SdkNetworkFailure(status.name());
+            // A Custom JWT fetch that fails attestation returns no JWT, unlike an Approov token fetch.
+            case REJECTED:
+                return new AttestationRejectedException(arc, rejectionReasons);
             default:
-                return new IllegalStateException("Approov Custom JWT fetch failed: " + status);
+                return new ApproovCookiePublisher.SdkFetchFailure(status.name());
         }
     }
 }

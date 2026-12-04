@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+*/build/
+local.properties
+.kotlin/
+
+# Android Studio
+.idea/
+*.iml
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Build outputs and signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Harness: disposable certificates, request logs, Python caches
+Testing/Harness/.runtime/
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+
+# Local secrets (Approov config strings, development keys)
+.env
+.env.*
+
+# Live WAF check: throwaway test keys and wrangler state
+Testing/WAF/waf-test-key.json
+Testing/WAF/waf-test-jwks.json
+.wrangler/

@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "name": "rotation_no_failures",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 5,
+      "ms": 943,
+      "failures": []
+    },
+    {
+      "name": "alternation_no_failures",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 13,
+      "ms": 2090,
+      "failures": []
+    },
+    {
+      "name": "crossOriginRotation_no_failures",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 5,
+      "ms": 929,
+      "failures": []
+    },
+    {
+      "name": "slowAlternation_no_failures",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 10,
+      "failed": 0,
+      "jwtFetches": 9,
+      "ms": 1989,
+      "failures": []
+    }
+  ],
+  "observations": {
+    "href": "https://localhost:18843/page",
+    "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_arm64 Build/BE2A.250530.026.D1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.124 Mobile Safari/537.36",
+    "config": {
+      "mode": "mockHeaderRace",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "0",
+      "headerBinding": "Authorization"
+    },
+    "run": "mx7riryb0qti",
+    "rotation": {
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 5,
+      "ms": 943,
+      "failures": []
+    },
+    "alternation": {
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 13,
+      "ms": 2090,
+      "failures": []
+    },
+    "crossOriginRotation": {
+      "total": 20,
+      "failed": 0,
+      "jwtFetches": 5,
+      "ms": 929,
+      "failures": []
+    },
+    "slowAlternation": {
+      "total": 10,
+      "failed": 0,
+      "jwtFetches": 9,
+      "ms": 1989,
+      "failures": []
+    }
+  },
+  "platform": "Android",
+  "apiLevel": 36,
+  "mode": "mockHeaderRace",
+  "webViewVersion": "150.0.7871.124",
+  "publisherStats": {
+    "prepares": 76,
+    "providerCalls": 34,
+    "cookieWrites": 34,
+    "intercepts": 75
+  },
+  "mockTokensIssued": 34,
+  "approovFetchStatuses": [],
+  "publisherLog": [],
+  "runner": {
+    "avd": "Medium_Phone_API_36.0",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "150.0.7871.124"
+  }
+}

@@ -1,0 +1,6 @@
+<network-security-config>
+  <!-- Test app only: trusts the disposable harness CA for the loopback fixture. Not part of the library. -->
+  <base-config cleartextTrafficPermitted="false">
+    <trust-anchors><certificates src="system"/><certificates src="@raw/harness_ca"/></trust-anchors>
+  </base-config>
+</network-security-config>

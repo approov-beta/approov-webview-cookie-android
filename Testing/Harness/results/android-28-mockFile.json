@@ -1,0 +1,305 @@
+{
+  "results": [
+    {
+      "name": "fetch_same_host_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "tokenStatus": "ok",
+      "remaining": 19.328
+    },
+    {
+      "name": "fetch_same_site_other_port_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "tokenStatus": "ok"
+    },
+    {
+      "name": "fetch_post_json_with_preflight_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "preflight_carried_no_cookie",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "count": 2
+    },
+    {
+      "name": "xhr_same_host_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "xhr_same_site_other_port_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "xhr_synchronous_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "img_subresource_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "script_subresource_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "iframe_document_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "iframe_fetch_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "status": 200,
+      "body": {
+        "ok": true,
+        "tokenStatus": "ok",
+        "remaining": 19.014,
+        "age": 0.986,
+        "tokenHash": "2437ff45e78e",
+        "tokenBytes": 211,
+        "signatureChecked": true,
+        "mock": true,
+        "cookiePresent": true,
+        "port": 18843,
+        "host": "localhost:18843",
+        "secFetchSite": null,
+        "case": "mx7mqkdbw4iu-frame-inner",
+        "i": null,
+        "clientSkew": null,
+        "alg": "HS256",
+        "kid": null,
+        "bindingStatus": "no_session",
+        "bound": false,
+        "bind": null,
+        "reason": "accepted"
+      }
+    },
+    {
+      "name": "form_post_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "beacon_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "sent": true,
+      "status": "ok"
+    },
+    {
+      "name": "websocket_handshake_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "ws": "open",
+      "status": "ok"
+    },
+    {
+      "name": "request_without_cookie_rejected_401",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing"
+    },
+    {
+      "name": "token_hidden_from_document_cookie",
+      "passed": true,
+      "actual": false,
+      "expected": false,
+      "documentCookie": ""
+    },
+    {
+      "name": "javascript_cannot_overwrite_token_cookie",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "tokenStatus": "ok"
+    },
+    {
+      "name": "cookie_not_sent_cross_site",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing",
+      "httpStatus": 401
+    },
+    {
+      "name": "no_approov_header_added_by_browser",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "token_signature_or_mock_verified_or_reported",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "signatureChecked": true,
+      "mock": true
+    },
+    {
+      "name": "concurrent_burst_all_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "page_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 4.842,
+      "expiredByServerClock": 0,
+      "clockSkew": -0.08
+    },
+    {
+      "name": "autonomous_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 4.83,
+      "expiredByServerClock": 0,
+      "missingCookie": 0,
+      "total": 43
+    },
+    {
+      "name": "token_rotation_observed",
+      "passed": true,
+      "actual": true,
+      "expected": 2,
+      "distinct": 3
+    },
+    {
+      "name": "page_requests_all_accepted_with_per_request_preparation",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "accepted": 43,
+      "total": 43
+    },
+    {
+      "name": "autonomous_requests_all_accepted_universal_preparation",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 43
+    }
+  ],
+  "observations": {
+    "href": "file:///android_asset/page.html",
+    "userAgent": "Mozilla/5.0 (Linux; Android 9; Android SDK built for arm64 Build/PSR1.210301.009.B6; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36",
+    "config": {
+      "mode": "mockFile",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "0",
+      "headerBinding": ""
+    },
+    "run": "mx7mqkdbw4iu",
+    "serverTime": 1796306881.626326,
+    "clientSkewSeconds": -0.08,
+    "defaultRequestCredentials": "omit",
+    "tokenInfo": {
+      "ok": true,
+      "tokenStatus": "ok",
+      "remaining": 19.328,
+      "age": 0.672,
+      "tokenHash": "2437ff45e78e",
+      "tokenBytes": 211,
+      "signatureChecked": true,
+      "mock": true,
+      "cookiePresent": true,
+      "port": 18843,
+      "host": "localhost:18843",
+      "secFetchSite": null,
+      "case": "mx7mqkdbw4iu-fetch_same_host",
+      "i": null,
+      "clientSkew": 0.126,
+      "alg": "HS256",
+      "kid": null,
+      "bindingStatus": "no_session",
+      "bound": false,
+      "bind": null,
+      "reason": "accepted"
+    },
+    "loop": {
+      "iterations": 43,
+      "hookedAccepted": 43,
+      "hookedTotal": 43,
+      "autonomousAccepted": 43,
+      "autonomousTotal": 43,
+      "autonomousMissingCookie": 0,
+      "autonomousExpired": 0,
+      "hookedExpired": 0,
+      "clockSkewSeconds": -0.08,
+      "autonomousExpiredServerClock": 0,
+      "hookedExpiredServerClock": 0,
+      "hookedMinRemaining": 4.842,
+      "autonomousMinRemaining": 4.83,
+      "distinctTokens": 3,
+      "expectedRotations": 2,
+      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
+      "autonomousPattern": "ooooooooooooooooooooooooooooooooooooooooooo"
+    }
+  },
+  "platform": "Android",
+  "apiLevel": 28,
+  "mode": "mockFile",
+  "webViewVersion": "66.0.3359.158",
+  "publisherStats": {
+    "prepares": 124,
+    "providerCalls": 3,
+    "cookieWrites": 3,
+    "intercepts": 123
+  },
+  "mockTokensIssued": 3,
+  "approovFetchStatuses": [],
+  "publisherLog": [],
+  "runner": {
+    "avd": "Reba_API_28",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "66.0.3359.158"
+  }
+}

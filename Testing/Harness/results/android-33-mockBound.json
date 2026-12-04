@@ -1,0 +1,416 @@
+{
+  "results": [
+    {
+      "name": "fetch_same_host_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "tokenStatus": "ok",
+      "remaining": 18.814
+    },
+    {
+      "name": "fetch_same_site_other_port_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "tokenStatus": "ok"
+    },
+    {
+      "name": "fetch_post_json_with_preflight_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "preflight_carried_no_cookie",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "count": 2
+    },
+    {
+      "name": "xhr_same_host_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "xhr_same_site_other_port_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "xhr_synchronous_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "img_subresource_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "script_subresource_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "iframe_document_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "iframe_fetch_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "status": 200,
+      "body": {
+        "ok": true,
+        "tokenStatus": "ok",
+        "remaining": 18.347,
+        "age": 1.653,
+        "tokenHash": "90abf6541693",
+        "tokenBytes": 211,
+        "signatureChecked": true,
+        "mock": true,
+        "cookiePresent": true,
+        "port": 18843,
+        "host": "localhost:18843",
+        "secFetchSite": "same-origin",
+        "case": "mx7n3yvdnq5s-frame-inner",
+        "i": null,
+        "clientSkew": null,
+        "alg": "HS256",
+        "kid": null,
+        "bindingStatus": "no_session",
+        "bound": false,
+        "bind": null,
+        "reason": "accepted"
+      }
+    },
+    {
+      "name": "form_post_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "beacon_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "sent": true,
+      "status": "ok"
+    },
+    {
+      "name": "websocket_handshake_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "ws": "open",
+      "status": "ok"
+    },
+    {
+      "name": "request_without_cookie_rejected_401",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing"
+    },
+    {
+      "name": "token_hidden_from_document_cookie",
+      "passed": true,
+      "actual": false,
+      "expected": false,
+      "documentCookie": ""
+    },
+    {
+      "name": "javascript_cannot_overwrite_token_cookie",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "tokenStatus": "ok"
+    },
+    {
+      "name": "cookie_not_sent_cross_site",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing",
+      "httpStatus": 401
+    },
+    {
+      "name": "no_approov_header_added_by_browser",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "token_signature_or_mock_verified_or_reported",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "signatureChecked": true,
+      "mock": true
+    },
+    {
+      "name": "prelogin_fixture_clears_session",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "before_login_token_accepted_without_session",
+      "passed": true,
+      "actual": "200:no_session",
+      "expected": "200:no_session"
+    },
+    {
+      "name": "login_request_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "sessionBinding": "no_session"
+    },
+    {
+      "name": "session_cookie_hidden_from_page",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "first_request_after_login_is_bound",
+      "passed": true,
+      "actual": "200:ok",
+      "expected": "200:ok"
+    },
+    {
+      "name": "burst_after_login_all_bound",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "states": [
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok"
+      ]
+    },
+    {
+      "name": "img_subresource_bound",
+      "passed": true,
+      "actual": "ok",
+      "expected": "ok"
+    },
+    {
+      "name": "session_change_request_accepted",
+      "passed": true,
+      "actual": "200:ok",
+      "expected": "200:ok"
+    },
+    {
+      "name": "requests_after_session_change_all_bound",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "states": [
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok",
+        "200:ok"
+      ]
+    },
+    {
+      "name": "logout_request_accepted",
+      "passed": true,
+      "actual": "200:ok",
+      "expected": "200:ok"
+    },
+    {
+      "name": "request_after_logout_accepted",
+      "passed": true,
+      "actual": "200:no_session",
+      "expected": "200:no_session"
+    },
+    {
+      "name": "request_after_second_login_is_bound",
+      "passed": true,
+      "actual": "200:ok",
+      "expected": "200:ok"
+    },
+    {
+      "name": "concurrent_burst_all_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "page_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 5.173,
+      "expiredByServerClock": 0,
+      "clockSkew": -0.328
+    },
+    {
+      "name": "autonomous_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 5.155,
+      "expiredByServerClock": 0,
+      "missingCookie": 0,
+      "total": 43
+    },
+    {
+      "name": "token_rotation_observed",
+      "passed": true,
+      "actual": true,
+      "expected": 2,
+      "distinct": 3
+    },
+    {
+      "name": "page_requests_stay_bound_across_token_rotation",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "ok": 43
+    },
+    {
+      "name": "autonomous_requests_never_mismatch_the_session",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "ok": 43
+    },
+    {
+      "name": "page_requests_all_accepted_with_per_request_preparation",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "accepted": 43,
+      "total": 43
+    },
+    {
+      "name": "autonomous_requests_all_accepted_universal_preparation",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 43
+    },
+    {
+      "name": "custom_jwt_fetches_bounded",
+      "passed": true,
+      "actual": 7,
+      "limit": 13
+    }
+  ],
+  "observations": {
+    "href": "https://localhost:18843/page",
+    "userAgent": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_arm64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36",
+    "config": {
+      "mode": "mockBound",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "1",
+      "headerBinding": ""
+    },
+    "run": "mx7n3yvdnq5s",
+    "serverTime": 1796307507.137661,
+    "clientSkewSeconds": -0.328,
+    "defaultRequestCredentials": "same-origin",
+    "tokenInfo": {
+      "ok": true,
+      "tokenStatus": "ok",
+      "remaining": 18.814,
+      "age": 1.186,
+      "tokenHash": "90abf6541693",
+      "tokenBytes": 211,
+      "signatureChecked": true,
+      "mock": true,
+      "cookiePresent": true,
+      "port": 18843,
+      "host": "localhost:18843",
+      "secFetchSite": "same-origin",
+      "case": "mx7n3yvdnq5s-fetch_same_host",
+      "i": null,
+      "clientSkew": 0.376,
+      "alg": "HS256",
+      "kid": null,
+      "bindingStatus": "no_session",
+      "bound": false,
+      "bind": null,
+      "reason": "accepted"
+    },
+    "loop": {
+      "iterations": 43,
+      "hookedAccepted": 43,
+      "hookedTotal": 43,
+      "autonomousAccepted": 43,
+      "autonomousTotal": 43,
+      "autonomousMissingCookie": 0,
+      "autonomousExpired": 0,
+      "hookedExpired": 0,
+      "clockSkewSeconds": -0.328,
+      "autonomousExpiredServerClock": 0,
+      "hookedExpiredServerClock": 0,
+      "hookedMinRemaining": 5.173,
+      "autonomousMinRemaining": 5.155,
+      "distinctTokens": 3,
+      "expectedRotations": 2,
+      "hookedStatuses": "200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200200",
+      "autonomousPattern": "ooooooooooooooooooooooooooooooooooooooooooo"
+    }
+  },
+  "platform": "Android",
+  "apiLevel": 33,
+  "mode": "mockBound",
+  "webViewVersion": "109.0.5414.123",
+  "publisherStats": {
+    "prepares": 153,
+    "providerCalls": 7,
+    "cookieWrites": 7,
+    "intercepts": 152
+  },
+  "mockTokensIssued": 7,
+  "approovFetchStatuses": [],
+  "publisherLog": [],
+  "runner": {
+    "avd": "Reba_API_33",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "109.0.5414.123"
+  }
+}

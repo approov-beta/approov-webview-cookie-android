@@ -1,0 +1,100 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    name: Build library, harness app and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Android SDK components (preinstalled SDK on the runner)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - run: ./gradlew --no-daemon :webview-cookie:assembleRelease :webview-cookie:testDebugUnitTest :harness-app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: webview-cookie-aar, path: webview-cookie/build/outputs/aar }
+
+  binding:
+    name: Cookie and header binding on Android 36
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      HARNESS_RESULTS: Testing/Harness/.runtime/results
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Verify the binding rule and token verification
+        run: |
+          python -m pip install cryptography
+          python Testing/Harness/backend/test_session_binding.py
+          python Testing/Harness/backend/test_signature.py
+          python Testing/Harness/backend/certificates.py
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build harness app and create disposable emulator
+        run: |
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/binding-avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0" "emulator" "system-images;android-36;google_apis;x86_64"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n binding-api36 -k "system-images;android-36;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          GRADLE_USER_HOME="$RUNNER_TEMP/binding-gradle" ./gradlew --no-daemon :harness-app:assembleDebug
+      - name: Reserve space for the Android userdata image
+        run: |
+          # The API 36 image requires at least 7.2 GiB free at first boot.
+          # The dedicated runner no longer needs build caches or its preinstalled Android NDKs.
+          rm -rf "$RUNNER_TEMP/binding-gradle"
+          for ndk in "$ANDROID_HOME"/ndk/*; do
+            if [ -d "$ndk" ]; then
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --uninstall "ndk;${ndk##*/}"
+            fi
+          done
+          df -h "$ANDROID_AVD_HOME"
+      - name: Exercise cookie and header binding against the HTTPS verifier
+        run: |
+          python Testing/Harness/backend/server.py > Testing/Harness/.runtime/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --cacert Testing/Harness/.runtime/ca.pem -fsS https://localhost:18843/time
+          python Testing/Harness/runner/run_android.py binding-api36 5590 mockBound mockHeader --lifetime 14 --loop 31
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binding-webview-results
+          path: |
+            Testing/Harness/.runtime/results/*.json
+            Testing/Harness/.runtime/emulator-5590.log
+          include-hidden-files: true
+          if-no-files-found: error
+
+  release:
+    name: Attach the AAR to the GitHub release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build, binding]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: webview-cookie-aar, path: aar }
+      - name: Create the release for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" aar/webview-cookie-release.aar \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md for what changed."

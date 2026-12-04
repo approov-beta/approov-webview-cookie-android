@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Request header probe</title></head>
+<body>
+<p id="status">running</p>
+<script>
+// Sends requests that carry an Authorization and an X-Booking-Session header, one case at a time, and tells the app
+// which values it sent. The app compares them with what WebResourceRequest.getRequestHeaders() showed it.
+// ES5 only: it also runs on WebView 44 (API 23).
+(function () {
+  var same = location.protocol + '//' + location.host;
+  var cross = same.replace(':18843', ':18844');
+  var cases = [];
+
+  function values(name) {
+    return { authorization: 'Bearer probe-' + name + '-0123456789abcdef', booking: 'xb-' + name + '-0123456789' };
+  }
+  function url(base, name) { return base + '/api/echo?case=probe-' + name; }
+  function settle(promise) { return promise.then(function () {}, function () {}); }
+
+  function viaFetch(name, base, method, useRequest) {
+    return function () {
+      if (typeof fetch !== 'function') { cases.push({ name: name, skipped: 'no fetch' }); return Promise.resolve(); }
+      var v = values(name);
+      var init = { method: method, credentials: 'include', headers: { 'Authorization': v.authorization, 'X-Booking-Session': v.booking } };
+      if (method === 'POST') { init.body = '{"probe":"' + name + '"}'; init.headers['Content-Type'] = 'application/json'; }
+      cases.push({ name: name, authorization: v.authorization, booking: v.booking });
+      return settle(useRequest ? fetch(new Request(url(base, name), init)) : fetch(url(base, name), init));
+    };
+  }
+
+  function viaXhr(name, base, method, sync) {
+    return function () {
+      var v = values(name);
+      cases.push({ name: name, authorization: v.authorization, booking: v.booking });
+      return new Promise(function (resolve) {
+        var xhr = new XMLHttpRequest();
+        xhr.open(method, url(base, name), !sync);
+        xhr.withCredentials = base !== same;
+        xhr.setRequestHeader('Authorization', v.authorization);
+        xhr.setRequestHeader('X-Booking-Session', v.booking);
+        if (method === 'POST') xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.onloadend = function () { resolve(); };
+        try { xhr.send(method === 'POST' ? '{"probe":"' + name + '"}' : null); } catch (e) { resolve(); }
+        if (sync) resolve();
+      });
+    };
+  }
+
+  var steps = [
+    viaFetch('fetch-get-same', same, 'GET', false),
+    viaFetch('fetch-get-cross', cross, 'GET', false),
+    viaFetch('fetch-post-same', same, 'POST', false),
+    viaFetch('fetch-post-cross', cross, 'POST', false),
+    viaFetch('fetch-request-object-same', same, 'GET', true),
+    viaXhr('xhr-get-same', same, 'GET', false),
+    viaXhr('xhr-get-cross', cross, 'GET', false),
+    viaXhr('xhr-post-same', same, 'POST', false),
+    viaXhr('xhr-post-cross', cross, 'POST', false),
+    viaXhr('xhr-sync-same', same, 'GET', true)
+  ];
+
+  var chain = Promise.resolve();
+  steps.forEach(function (step) { chain = chain.then(step); });
+  chain.then(function () {
+    document.getElementById('status').textContent = 'done';
+    Harness.probeDone(JSON.stringify(cases));
+  });
+})();
+</script>
+</body>
+</html>

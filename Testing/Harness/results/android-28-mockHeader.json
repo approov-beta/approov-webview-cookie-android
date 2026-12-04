@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "name": "token_present_before_first_header_request",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "no_session",
+      "reason": "accepted"
+    },
+    {
+      "name": "first_header_bound",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "ok",
+      "reason": "accepted"
+    },
+    {
+      "name": "request_without_header_keeps_the_bound_token",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "no_session",
+      "reason": "accepted"
+    },
+    {
+      "name": "same_header_reuses_the_token",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "ok",
+      "reason": "accepted"
+    },
+    {
+      "name": "rotated_header_rebinds",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "ok",
+      "reason": "accepted"
+    },
+    {
+      "name": "xhr_post_header_bound",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "ok",
+      "reason": "accepted"
+    },
+    {
+      "name": "cross_origin_header_bound",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": 200,
+      "binding": "ok",
+      "reason": "accepted"
+    },
+    {
+      "name": "cross_origin_request_was_preflighted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "count": 2
+    },
+    {
+      "name": "header_too_short_to_bind_is_rejected",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "status": 401,
+      "binding": "unbound",
+      "reason": "binding_unbound"
+    },
+    {
+      "name": "header_route_without_the_header_is_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "status": 200,
+      "binding": "no_header",
+      "reason": "accepted"
+    }
+  ],
+  "observations": {
+    "href": "https://localhost:18843/page",
+    "userAgent": "Mozilla/5.0 (Linux; Android 9; Android SDK built for arm64 Build/PSR1.210301.009.B6; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/66.0.3359.158 Mobile Safari/537.36",
+    "config": {
+      "mode": "mockHeader",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "0",
+      "headerBinding": "Authorization"
+    },
+    "run": "mx7mtme7unl8"
+  },
+  "platform": "Android",
+  "apiLevel": 28,
+  "mode": "mockHeader",
+  "webViewVersion": "66.0.3359.158",
+  "publisherStats": {
+    "prepares": 14,
+    "providerCalls": 5,
+    "cookieWrites": 14,
+    "intercepts": 13
+  },
+  "mockTokensIssued": 5,
+  "approovFetchStatuses": [],
+  "publisherLog": [],
+  "runner": {
+    "avd": "Reba_API_28",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "66.0.3359.158"
+  }
+}

@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.approov.webviewcookie.harness'
+    compileSdk 36
+    defaultConfig { applicationId 'io.approov.webviewcookie.harness'; minSdk 23; targetSdk 36; versionCode 1; versionName '1.0' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets { main { assets.srcDirs += ['../Harness/web'] } }
+}
+dependencies { implementation project(':webview-cookie') }
+androidComponents { beforeVariants(selector().withBuildType('release')) { variant -> variant.enable = false } }

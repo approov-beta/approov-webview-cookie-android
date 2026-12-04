@@ -1,0 +1,39 @@
+plugins { id 'com.android.library'; id 'maven-publish' }
+
+group = 'io.approov'
+version = project.findProperty('approovWebViewCookieVersion') ?: '1.0.0'
+
+android {
+    namespace 'io.approov.webviewcookie'
+    compileSdk 36
+    defaultConfig { minSdk 21 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    publishing { singleVariant('release') { withSourcesJar() } }
+    testOptions { unitTests { returnDefaultValues = true } }   // Looper/Handler stubs in JVM unit tests
+}
+
+dependencies {
+    // The only Approov dependency. The SDK needs OkHttp on the classpath at runtime.
+    implementation 'io.approov:approov-android-sdk:3.5.3'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'io.approov'
+                artifactId = 'webview-cookie'
+                version = project.version
+                pom {
+                    name = 'Approov WebView Cookie'
+                    description = 'Publishes the Approov token into the Android WebView cookie store.'
+                    url = 'https://github.com/approov-beta/approov-webview-cookie-android'
+                    licenses { license { name = 'MIT'; url = 'https://opensource.org/licenses/MIT' } }
+                }
+            }
+        }
+    }
+}

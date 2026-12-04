@@ -1,0 +1,256 @@
+{
+  "results": [
+    {
+      "name": "authorization_visible_fetch-get-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_fetch-get-same",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_fetch-get-cross",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "origin",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_fetch-get-cross",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_fetch-post-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "POST",
+      "headerNames": [
+        "authorization",
+        "origin",
+        "accept",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "content-type"
+      ]
+    },
+    {
+      "name": "custom_header_visible_fetch-post-same",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_fetch-post-cross",
+      "passed": true,
+      "intercepted": true,
+      "method": "POST",
+      "headerNames": [
+        "authorization",
+        "origin",
+        "accept",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "content-type"
+      ]
+    },
+    {
+      "name": "custom_header_visible_fetch-post-cross",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_fetch-request-object-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_fetch-request-object-same",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_xhr-get-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_xhr-get-same",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_xhr-get-cross",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "origin",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_xhr-get-cross",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_xhr-post-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "POST",
+      "headerNames": [
+        "authorization",
+        "origin",
+        "accept",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "content-type"
+      ]
+    },
+    {
+      "name": "custom_header_visible_xhr-post-same",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_xhr-post-cross",
+      "passed": true,
+      "intercepted": true,
+      "method": "POST",
+      "headerNames": [
+        "authorization",
+        "origin",
+        "accept",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "content-type"
+      ]
+    },
+    {
+      "name": "custom_header_visible_xhr-post-cross",
+      "passed": true
+    },
+    {
+      "name": "authorization_visible_xhr-sync-same",
+      "passed": true,
+      "intercepted": true,
+      "method": "GET",
+      "headerNames": [
+        "authorization",
+        "user-agent",
+        "referer",
+        "x-booking-session",
+        "accept"
+      ]
+    },
+    {
+      "name": "custom_header_visible_xhr-sync-same",
+      "passed": true
+    }
+  ],
+  "observations": {
+    "fetch-get-same_preflight_intercepted": false,
+    "fetch-get-cross_preflight_intercepted": true,
+    "fetch-get-cross_preflight_headers": {
+      "origin": "https://localhost:18843",
+      "accept": "*/*",
+      "access-control-request-method": "GET",
+      "access-control-request-headers": "authorization,x-booking-session",
+      "user-agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_arm64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+      "referer": "https://localhost:18843/",
+      "sec-fetch-mode": "cors"
+    },
+    "fetch-post-same_preflight_intercepted": false,
+    "fetch-post-cross_preflight_intercepted": true,
+    "fetch-post-cross_preflight_headers": {
+      "origin": "https://localhost:18843",
+      "accept": "*/*",
+      "access-control-request-method": "POST",
+      "access-control-request-headers": "authorization,content-type,x-booking-session",
+      "user-agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_arm64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+      "referer": "https://localhost:18843/",
+      "sec-fetch-mode": "cors"
+    },
+    "fetch-request-object-same_preflight_intercepted": false,
+    "xhr-get-same_preflight_intercepted": false,
+    "xhr-get-cross_preflight_intercepted": true,
+    "xhr-get-cross_preflight_headers": {
+      "origin": "https://localhost:18843",
+      "accept": "*/*",
+      "access-control-request-method": "GET",
+      "access-control-request-headers": "authorization,x-booking-session",
+      "user-agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_arm64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+      "referer": "https://localhost:18843/",
+      "sec-fetch-mode": "cors"
+    },
+    "xhr-post-same_preflight_intercepted": false,
+    "xhr-post-cross_preflight_intercepted": true,
+    "xhr-post-cross_preflight_headers": {
+      "origin": "https://localhost:18843",
+      "accept": "*/*",
+      "access-control-request-method": "POST",
+      "access-control-request-headers": "authorization,content-type,x-booking-session",
+      "user-agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_arm64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36",
+      "referer": "https://localhost:18843/",
+      "sec-fetch-mode": "cors"
+    },
+    "xhr-sync-same_preflight_intercepted": false
+  },
+  "platform": "Android",
+  "apiLevel": 34,
+  "mode": "mockProbe",
+  "webViewVersion": "113.0.5672.136",
+  "publisherStats": {
+    "prepares": 19,
+    "providerCalls": 19,
+    "cookieWrites": 1,
+    "existenceChecks": 19,
+    "intercepts": 16,
+    "signatures": 0,
+    "signatureRefusals": 0
+  },
+  "mockTokensIssued": 1,
+  "approovFetchStatuses": [],
+  "publisherLog": [
+    "  1.863 published token exp=1796301667000 to [localhost]",
+    "  1.864 expiry refresh scheduled in 18588ms"
+  ],
+  "runner": {
+    "avd": "Reba_API_34",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "113.0.5672.136"
+  }
+}

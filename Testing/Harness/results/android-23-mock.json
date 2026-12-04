@@ -1,0 +1,181 @@
+{
+  "results": [
+    {
+      "name": "xhr_same_host_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "tokenStatus": "ok",
+      "remaining": 18.628
+    },
+    {
+      "name": "xhr_same_site_other_port_accepted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "img_subresource_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "status": "ok"
+    },
+    {
+      "name": "request_without_cookie_rejected_401",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing"
+    },
+    {
+      "name": "token_hidden_from_document_cookie",
+      "passed": true,
+      "actual": false,
+      "expected": false,
+      "documentCookie": ""
+    },
+    {
+      "name": "cookie_not_sent_cross_site",
+      "passed": true,
+      "actual": 401,
+      "expected": 401,
+      "tokenStatus": "missing",
+      "httpStatus": 401
+    },
+    {
+      "name": "concurrent_burst_all_accepted",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "name": "page_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 4.857,
+      "expiredByServerClock": 0,
+      "clockSkew": -0.08087301254272461
+    },
+    {
+      "name": "autonomous_requests_never_expired_token",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "minRemainingDeviceClock": 4.852,
+      "expiredByServerClock": 0,
+      "missingCookie": 0,
+      "total": 45
+    },
+    {
+      "name": "token_rotation_observed",
+      "passed": true,
+      "actual": true,
+      "expected": 2,
+      "distinct": 3
+    },
+    {
+      "name": "page_requests_all_accepted_with_per_request_preparation",
+      "passed": true,
+      "actual": true,
+      "expected": true,
+      "accepted": 45,
+      "total": 45
+    },
+    {
+      "name": "autonomous_requests_all_accepted_universal_preparation",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "total": 45
+    }
+  ],
+  "observations": {
+    "href": "https://localhost:18843/page-legacy",
+    "userAgent": "Mozilla/5.0 (Linux; Android 6.0; Android SDK built for arm64 Build/MASTER; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.117 Mobile Safari/537.36",
+    "config": {
+      "mode": "mock",
+      "loop": 45,
+      "lifetime": 20,
+      "hook": "0",
+      "universal": "1",
+      "api": "https://localhost:18843",
+      "sessionBinding": "0",
+      "headerBinding": ""
+    },
+    "run": "mx7ml7y0syu4",
+    "legacySuite": true,
+    "serverTime": 1796306632.255873,
+    "clientSkewSeconds": -0.081,
+    "tokenInfo": {
+      "ok": true,
+      "tokenStatus": "ok",
+      "remaining": 18.628,
+      "age": 1.372,
+      "tokenHash": "939f997b2fdc",
+      "tokenBytes": 211,
+      "signatureChecked": true,
+      "mock": true,
+      "cookiePresent": true,
+      "port": 18843,
+      "host": "localhost:18843",
+      "secFetchSite": null,
+      "case": "mx7ml7y0syu4-xhr_same_host",
+      "i": null,
+      "clientSkew": 0.197,
+      "alg": "HS256",
+      "kid": null,
+      "bindingStatus": "no_session",
+      "bound": false,
+      "bind": null,
+      "reason": "accepted"
+    },
+    "loop": {
+      "iterations": 45,
+      "hookedAccepted": 45,
+      "hookedTotal": 45,
+      "autonomousAccepted": 45,
+      "autonomousTotal": 45,
+      "autonomousMissingCookie": 0,
+      "autonomousExpired": 0,
+      "hookedExpired": 0,
+      "clockSkewSeconds": -0.08087301254272461,
+      "autonomousExpiredServerClock": 0,
+      "hookedExpiredServerClock": 0,
+      "hookedMinRemaining": 4.857,
+      "autonomousMinRemaining": 4.852,
+      "distinctTokens": 3,
+      "expectedRotations": 2,
+      "autonomousPattern": "ooooooooooooooooooooooooooooooooooooooooooooo"
+    }
+  },
+  "platform": "Android",
+  "apiLevel": 23,
+  "mode": "mock",
+  "publisherStats": {
+    "prepares": 110,
+    "providerCalls": 4,
+    "cookieWrites": 4,
+    "intercepts": 109
+  },
+  "mockTokensIssued": 4,
+  "approovFetchStatuses": [],
+  "publisherLog": [],
+  "runner": {
+    "avd": "Approov_API_23",
+    "readOnlyOverlay": true,
+    "webViewPackageVersion": "44.0.2403.117"
+  },
+  "webViewVersion": "44.0.2403.117"
+}

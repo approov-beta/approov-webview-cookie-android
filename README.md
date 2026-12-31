@@ -49,10 +49,21 @@ Binding is explained in [Session binding](docs/session-binding.md).
 
 ### 1. Install
 
-The library is **not yet published** to Maven Central. Until it is, include the `webview-cookie` module in your project:
+The library is **not yet published** to the Approov Maven repository, `https://maven.approov.io`. Until it is, include the `webview-cookie` module in your project:
 
 ```groovy
 // settings.gradle
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        // the Approov SDK is here, not on Maven Central
+        maven {
+            url = uri("https://maven.approov.io")
+            content { includeGroup("io.approov") }
+        }
+    }
+}
 include ':webview-cookie'
 project(':webview-cookie').projectDir = file('<path-to-this-repo>/webview-cookie')
 
@@ -63,7 +74,7 @@ implementation project(':webview-cookie')
 <details>
 <summary>Using the AAR from a release instead</summary>
 
-Download `webview-cookie-release.aar` from the [GitHub release](https://github.com/approov-beta/approov-webview-cookie-android/releases) and add it together with its dependencies:
+Download `webview-cookie-release.aar` from the [GitHub release](https://github.com/approov-beta/approov-webview-cookie-android/releases) and add it together with its dependencies. The Approov SDK is in the Approov Maven repository, so add that repository as shown above:
 
 ```groovy
 implementation files("libs/webview-cookie-release.aar")

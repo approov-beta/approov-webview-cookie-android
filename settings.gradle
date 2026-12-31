@@ -1,5 +1,10 @@
 pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories {
+    google()
+    mavenCentral { content { excludeGroupByRegex 'io\\.approov(\\..+)?' } }
+    // io.approov packages come only from here
+    maven { url = 'https://maven.approov.io'; content { includeGroupByRegex 'io\\.approov(\\..+)?' } }
+} }
 rootProject.name = 'approov-webview-cookie'
 include ':webview-cookie', ':harness-app'
 project(':harness-app').projectDir = file('Testing/HarnessApp')   // the WebView test harness app (see Testing/README.md)
